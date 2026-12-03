@@ -2,18 +2,16 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>RM SMP | Robmaster</title>
+<title>RM SMP | Robmaster</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body 
-        
 body {
     margin: 0;
     min-height: 100vh;
@@ -23,74 +21,332 @@ body {
     text-align: center;
 }
 
-    
+/* MENU */
+header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    padding: 12px;
+    background: #080b20;
+    border-bottom: 2px solid #00dfff;
+}
 
-        header {
-            padding: 20px;
-            display: flex;
-            justify-content: flex-start;
-        }
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
 
-        .home-button {
-            text-decoration: none;
-            color: white;
-            background: rgba(0, 0, 0, 0.3);
-            border: 2px solid #00aaff;
-            padding: 12px 25px;
-            border-radius: 12px;
-            font-size: 17px;
-            font-weight: bold;
-            box-shadow: 0 0 12px #008cff;
-            transition: 0.3s;
-        }
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px;
+    transition: 0.3s;
+}
 
-        .home-button:hover {
-            background: #008cff;
-            box-shadow: 0 0 25px #00aaff;
-        }
+.menu a:hover,
+.menu a.active {
+    color: #00eaff;
+    border-bottom: 2px solid #00eaff;
+    text-shadow: 0 0 10px #00dfff;
+}
 
-        main {
-            padding: 70px 20px;
-        }
+/* DISCORD */
+.discord-button {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #087cff;
+    color: white;
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 0 12px #087cff;
+    transition: 0.3s;
+}
 
-        h1 {
-            font-size: 42px;
-            text-shadow: 0 0 15px #00c8ff;
-        }
+.discord-button:hover {
+    background: #00bfff;
+    box-shadow: 0 0 20px #00bfff;
+}
 
-        .content {
-            max-width: 750px;
-            margin: 30px auto;
-            padding: 25px;
-            border: 2px solid #00aaff;
-            border-radius: 15px;
-            background: rgba(0, 0, 0, 0.2);
-            box-shadow: 0 0 15px #008cff;
-        }
-    </style>
+/* LOGO */
+.logo {
+    margin: 25px auto 15px;
+    padding: 10px;
+}
+
+.logo img {
+    width: 90%;
+    max-width: 750px;
+    height: auto;
+}
+
+/* SEIZOEN */
+.seizoen {
+    max-width: 750px;
+    margin: 20px auto 60px;
+    padding: 25px 20px;
+}
+
+.seizoen h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.seizoen h2 {
+    font-size: 23px;
+    color: white;
+    margin: 10px 0;
+}
+
+.datum {
+    color: #ffd700;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.winnaar {
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+.winnaar-label {
+    color: #999999;
+}
+
+.winnaar-naam {
+    color: #ffd700;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+/* WINNAARS VAK */
+.winnaars-box {
+    display: none;
+    max-width: 700px;
+    margin: 35px auto 60px;
+    padding: 45px 20px;
+    border: 2px solid #00aaff;
+    border-radius: 15px;
+    background: rgba(0, 100, 255, 0.08);
+    box-shadow: 0 0 15px #008cff;
+}
+
+.winnaars-box h1 {
+    color: white;
+    font-size: 38px;
+    margin: 0;
+}
+
+/* MOBIEL */
+@media (max-width: 600px) {
+    header {
+        padding: 12px 5px;
+    }
+
+    .menu {
+        gap: 5px;
+        margin-right: 110px;
+    }
+
+    .menu a {
+        font-size: 11px;
+        padding: 7px 4px;
+    }
+
+    .discord-button {
+        right: 8px;
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .seizoen h1 {
+        font-size: 30px;
+    }
+
+    .winnaars-box {
+        margin: 25px 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <a href="index.html" class="home-button">
-            ← Home
+<!-- MENU -->
+<header>
+    <nav class="menu">
+        <a href="index.html">HOME</a>
+
+        <a href="#overzicht"
+           id="overzicht-knop"
+           class="active">
+           OVERZICHT
         </a>
-    </header>
 
-    <main>
-        <h1>RM SMP</h1>
+        <a href="#winnaars"
+           id="winnaars-knop">
+           WINNAARS
+        </a>
+    </nav>
 
-        <div class="content">
-            <h2>Welkom bij de RM SMP!</h2>
-            <p>
-                Welkom op de officiële RM SMP-pagina.
-            </p>
-        </div>
-    </main>
+    <a class="discord-button"
+       href="https://discord.gg/ZkfhMyB4R"
+       target="_blank"
+       rel="noopener noreferrer">
+       BEKIJK DISCORD
+    </a>
+</header>
+
+<!-- RM SMP LOGO -->
+<div class="logo">
+    <img src="RM%20SMP.png" alt="RM SMP Hardcore logo">
+</div>
+
+<!-- OVERZICHT -->
+<section class="seizoen" id="overzicht">
+
+    <h1>Seizoen 1</h1>
+
+    <h2>RM SMP - Juni</h2>
+
+    <p class="datum">
+        12 tot 26 juni
+    </p>
+
+    <div class="winnaar">
+        <span class="winnaar-label">Winnaar</span>
+        <span class="winnaar-naam">MRJumpscare</span>
+    </div>
+
+</section>
+
+<!-- WINNAARS -->
+<section class="winnaars-box" id="winnaars">
+    <h1>MRJumpscare</h1>
+</section>
+
+<!-- SNEEUW -->
+<canvas id="snow-canvas"></canvas>
+
+<script>
+const overzichtKnop =
+    document.getElementById("overzicht-knop");
+
+const winnaarsKnop =
+    document.getElementById("winnaars-knop");
+
+const overzicht =
+    document.getElementById("overzicht");
+
+const winnaars =
+    document.getElementById("winnaars");
+
+/* MENU WISSELEN */
+
+winnaarsKnop.addEventListener("click", function() {
+    overzicht.style.display = "none";
+    winnaars.style.display = "block";
+
+    winnaarsKnop.classList.add("active");
+    overzichtKnop.classList.remove("active");
+});
+
+overzichtKnop.addEventListener("click", function() {
+    winnaars.style.display = "none";
+    overzicht.style.display = "block";
+
+    overzichtKnop.classList.add("active");
+    winnaarsKnop.classList.remove("active");
+});
+
+/* SNEEUW EFFECT */
+
+const canvas = document.getElementById("snow-canvas");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let snowflakes = [];
+
+canvas.style.position = "fixed";
+canvas.style.top = "0";
+canvas.style.left = "0";
+canvas.style.width = "100%";
+canvas.style.height = "100%";
+canvas.style.pointerEvents = "none";
+canvas.style.zIndex = "9999";
+
+function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 45; i++) {
+    snowflakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2.5 + 1,
+        speed: Math.random() * 0.5 + 0.3,
+        drift: Math.random() * 0.5 - 0.25,
+        opacity: Math.random() * 0.5 + 0.3
+    });
+}
+
+function animateSnow() {
+    ctx.clearRect(0, 0, width, height);
+
+    snowflakes.forEach(snow => {
+        ctx.beginPath();
+
+        ctx.arc(
+            snow.x,
+            snow.y,
+            snow.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(255,255,255,${snow.opacity})`;
+
+        ctx.fill();
+
+        snow.y += snow.speed;
+        snow.x += snow.drift;
+
+        if (snow.y > height + 5) {
+            snow.y = -5;
+            snow.x = Math.random() * width;
+        }
+
+        if (snow.x > width + 5) snow.x = -5;
+        if (snow.x < -5) snow.x = width + 5;
+    });
+
+    requestAnimationFrame(animateSnow);
+}
+
+animateSnow();
+</script>
 
 </body>
 </html>
+
 
 
 
