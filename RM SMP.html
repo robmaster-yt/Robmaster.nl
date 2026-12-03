@@ -4,13 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>RM SMP | Robmaster</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -22,24 +19,82 @@ body {
     text-align: center;
 }
 
-/* MENU */
-header {
+/* BOVENSTE BALK */
+.topbar {
     position: relative;
+    min-height: 58px;
+    padding: 10px 15px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    min-height: 75px;
-    padding: 12px;
-    background: rgba(5, 8, 25, 0.95);
-    border-bottom: 2px solid #00dfff;
-    box-shadow: 0 0 15px #00aaff;
+    background: #080b20;
 }
 
+.home-button {
+    background: #087cff;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    box-shadow: 0 0 12px #087cff;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.discord-button, .snow-button {
+    background: #087cff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    box-shadow: 0 0 12px #087cff;
+    cursor: pointer;
+}
+
+.discord-button {
+    text-decoration: none;
+    padding: 10px 13px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.snow-button {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.snow-button svg {
+    width: 23px;
+    height: 23px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home-button:hover, .discord-button:hover,
+.snow-button:hover {
+    background: #00bfff;
+}
+
+/* MENU */
 .menu {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 30px;
+    padding: 15px;
+    background: #080b20;
+    border-bottom: 2px solid #00dfff;
+    box-shadow: 0 0 15px #00aaff;
 }
 
 .menu a {
@@ -51,38 +106,15 @@ header {
     transition: 0.3s;
 }
 
-.menu a:hover,
-.menu a.active {
+.menu a:hover, .menu a.active {
     color: #00eaff;
     border-bottom: 2px solid #00eaff;
     text-shadow: 0 0 10px #00dfff;
 }
 
-/* DISCORD */
-.discord-button {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: #087cff;
-    color: white;
-    text-decoration: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: bold;
-    box-shadow: 0 0 12px #087cff;
-    transition: 0.3s;
-}
-
-.discord-button:hover {
-    background: #00bfff;
-    box-shadow: 0 0 20px #00bfff;
-}
-
 /* LOGO */
 .logo {
-    margin: 30px auto 20px;
+    margin: 25px auto 15px;
     padding: 10px;
 }
 
@@ -93,15 +125,16 @@ header {
     filter: drop-shadow(0 0 12px #00bfff);
 }
 
-/* SEIZOEN */
+/* SEIZOEN OUTLINE */
 .seizoen {
     max-width: 750px;
-    margin: 35px auto 60px;
+    margin: 25px auto 60px;
     padding: 30px 20px;
     border: 2px solid #00aaff;
     border-radius: 15px;
     background: rgba(0, 100, 255, 0.10);
-    box-shadow: 0 0 18px #008cff;
+    box-shadow: 0 0 18px #008cff,
+                inset 0 0 12px rgba(0, 140, 255, 0.15);
 }
 
 .seizoen h1 {
@@ -124,15 +157,12 @@ header {
     margin: 15px 0;
 }
 
-/* WINNAAR */
 .winnaar {
     margin-top: 30px;
     font-size: 20px;
 }
 
-.winnaar-label {
-    color: #cccccc;
-}
+.winnaar-label { color: #cccccc; }
 
 .winnaar-naam {
     color: #ffd700;
@@ -140,7 +170,7 @@ header {
     margin-left: 8px;
 }
 
-/* WINNAARS VAK */
+/* WINNAARS */
 .winnaars-box {
     display: none;
     max-width: 700px;
@@ -162,114 +192,88 @@ header {
 /* SNEEUW */
 #snow-canvas {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 99999;
 }
 
 /* MOBIEL */
 @media (max-width: 600px) {
-    header {
-        padding: 12px 5px;
-        min-height: 90px;
-    }
+    .topbar { padding: 9px; }
+    .home-button { padding: 9px 13px; font-size: 12px; }
+    .discord-button { font-size: 9px; padding: 9px; }
+    .snow-button { width: 36px; height: 36px; }
 
-    .menu {
-        gap: 4px;
-        margin-right: 115px;
-    }
-
-    .menu a {
-        font-size: 11px;
-        padding: 7px 4px;
-    }
-
-    .discord-button {
-        right: 7px;
-        font-size: 9px;
-        padding: 8px;
-    }
-
-    .logo img {
-        width: 95%;
-    }
+    .menu { gap: 15px; }
+    .menu a { font-size: 12px; padding: 8px; }
 
     .seizoen {
         margin: 25px 15px 50px;
         padding: 25px 15px;
     }
 
-    .seizoen h1 {
-        font-size: 30px;
-    }
+    .seizoen h1 { font-size: 30px; }
+    .seizoen h2 { font-size: 20px; }
 
-    .seizoen h2 {
-        font-size: 20px;
-    }
-
-    .winnaars-box {
-        margin: 25px 15px;
-    }
-
-    .winnaars-box h1 {
-        font-size: 32px;
-    }
+    .winnaars-box { margin: 25px 15px; }
+    .winnaars-box h1 { font-size: 32px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HOME LINKS BOVEN -->
+<div class="topbar">
+    <a href="index.html" class="home-button">HOME</a>
+
+    <div class="controls">
+        <a class="discord-button"
+           href="https://discord.gg/ZkfhMyB4R"
+           target="_blank"
+           rel="noopener noreferrer">
+            BEKIJK DISCORD
+        </a>
+
+        <button class="snow-button" id="snow-toggle"
+                type="button" aria-label="Sneeuw uitzetten"
+                aria-pressed="true" title="Sneeuw aan/uit">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2v20M4 7l16 10M4 17L20 7M8 3l4 3 4-3M8 21l4-3 4 3M3 11l1 6 5-1M15 8l5-1 1 6"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
 <!-- MENU -->
-<header>
-    <nav class="menu">
-        <a href="index.html">HOME</a>
-
-        <a href="#overzicht"
-           id="overzicht-knop"
-           class="active">
-           OVERZICHT
-        </a>
-
-        <a href="#winnaars"
-           id="winnaars-knop">
-           WINNAARS
-        </a>
-    </nav>
-
-    <a class="discord-button"
-       href="https://discord.gg/ZkfhMyB4R"
-       target="_blank"
-       rel="noopener noreferrer">
-       BEKIJK DISCORD
+<nav class="menu">
+    <a href="#overzicht" id="overzicht-knop" class="active">
+        OVERZICHT
     </a>
-</header>
+
+    <a href="#winnaars" id="winnaars-knop">
+        WINNAARS
+    </a>
+</nav>
 
 <!-- LOGO -->
 <div class="logo">
-    <img src="RM%20SMP.png"
-         alt="RM SMP Hardcore logo">
+    <img src="RM%20SMP.png" alt="RM SMP Hardcore logo">
 </div>
 
 <!-- OVERZICHT -->
 <section class="seizoen" id="overzicht">
-
     <h1>Seizoen 1</h1>
-
     <h2>RM SMP - Juni</h2>
 
-    <p class="datum">
-        12 tot 26 juni
-    </p>
+    <p class="datum">12 tot 26 juni</p>
 
     <div class="winnaar">
         <span class="winnaar-label">Winnaar</span>
         <span class="winnaar-naam">MRJumpscare</span>
     </div>
-
 </section>
 
 <!-- WINNAARS -->
@@ -277,23 +281,14 @@ header {
     <h1>MRJumpscare</h1>
 </section>
 
-<!-- SNEEUW -->
 <canvas id="snow-canvas"></canvas>
 
 <script>
-const overzichtKnop =
-    document.getElementById("overzicht-knop");
-
-const winnaarsKnop =
-    document.getElementById("winnaars-knop");
-
-const overzicht =
-    document.getElementById("overzicht");
-
-const winnaars =
-    document.getElementById("winnaars");
-
-/* MENU WISSELEN */
+/* OVERZICHT EN WINNAARS */
+const overzichtKnop = document.getElementById("overzicht-knop");
+const winnaarsKnop = document.getElementById("winnaars-knop");
+const overzicht = document.getElementById("overzicht");
+const winnaars = document.getElementById("winnaars");
 
 function toonOverzicht() {
     overzicht.style.display = "block";
@@ -323,22 +318,20 @@ winnaarsKnop.addEventListener("click", function(e) {
     history.replaceState(null, "", "#winnaars");
 });
 
-/* JUISTE PAGINA TONEN BIJ LADEN */
-
 if (window.location.hash === "#winnaars") {
     toonWinnaars();
 } else {
     toonOverzicht();
 }
 
-/* SNEEUW EFFECT */
-
+/* SNEEUW AAN/UIT */
 const canvas = document.getElementById("snow-canvas");
 const ctx = canvas.getContext("2d");
+const toggle = document.getElementById("snow-toggle");
 
-let width;
-let height;
+let width, height;
 let snowflakes = [];
+let snowEnabled = true;
 
 function resizeCanvas() {
     width = canvas.width = window.innerWidth;
@@ -347,8 +340,6 @@ function resizeCanvas() {
 
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
-
-/* SNEEUWVLOKKEN MAKEN */
 
 for (let i = 0; i < 80; i++) {
     snowflakes.push({
@@ -361,43 +352,44 @@ for (let i = 0; i < 80; i++) {
     });
 }
 
-/* SNEEUW LATEN VALLEN */
+toggle.addEventListener("click", function() {
+    snowEnabled = !snowEnabled;
+
+    toggle.setAttribute("aria-pressed", String(snowEnabled));
+    toggle.setAttribute(
+        "aria-label",
+        snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten"
+    );
+
+    toggle.title = snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten";
+
+    if (!snowEnabled) {
+        ctx.clearRect(0, 0, width, height);
+    }
+});
 
 function animateSnow() {
-    ctx.clearRect(0, 0, width, height);
+    if (snowEnabled) {
+        ctx.clearRect(0, 0, width, height);
 
-    snowflakes.forEach(snow => {
-        ctx.beginPath();
+        snowflakes.forEach(snow => {
+            ctx.beginPath();
+            ctx.arc(snow.x, snow.y, snow.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${snow.opacity})`;
+            ctx.fill();
 
-        ctx.arc(
-            snow.x,
-            snow.y,
-            snow.size,
-            0,
-            Math.PI * 2
-        );
+            snow.y += snow.speed;
+            snow.x += snow.drift;
 
-        ctx.fillStyle =
-            `rgba(255,255,255,${snow.opacity})`;
+            if (snow.y > height + 5) {
+                snow.y = -5;
+                snow.x = Math.random() * width;
+            }
 
-        ctx.fill();
-
-        snow.y += snow.speed;
-        snow.x += snow.drift;
-
-        if (snow.y > height + 5) {
-            snow.y = -5;
-            snow.x = Math.random() * width;
-        }
-
-        if (snow.x > width + 5) {
-            snow.x = -5;
-        }
-
-        if (snow.x < -5) {
-            snow.x = width + 5;
-        }
-    });
+            if (snow.x > width + 5) snow.x = -5;
+            if (snow.x < -5) snow.x = width + 5;
+        });
+    }
 
     requestAnimationFrame(animateSnow);
 }
