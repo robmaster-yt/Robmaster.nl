@@ -24,18 +24,8 @@ body {
     padding: 10px 15px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     background: #080817;
-}
-
-.home-button {
-    color: white;
-    background: #087cff;
-    text-decoration: none;
-    padding: 10px 18px;
-    border-radius: 7px;
-    font-weight: bold;
-    box-shadow: 0 0 12px #087cff;
 }
 
 .controls {
@@ -44,23 +34,13 @@ body {
     gap: 9px;
 }
 
-.discord-button, .snow-button {
+.snow-button {
     border: 0;
     background: #087cff;
     color: white;
     border-radius: 7px;
     box-shadow: 0 0 12px #087cff;
     cursor: pointer;
-}
-
-.discord-button {
-    padding: 10px 13px;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.snow-button {
     width: 39px;
     height: 39px;
     display: flex;
@@ -78,8 +58,7 @@ body {
     stroke-linejoin: round;
 }
 
-.snow-button:hover, .discord-button:hover,
-.home-button:hover {
+.snow-button:hover {
     background: #00bfff;
 }
 
@@ -87,6 +66,7 @@ body {
 .navbar {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 15px;
     padding: 15px;
     background: #080817;
@@ -104,7 +84,8 @@ body {
     transition: 0.2s;
 }
 
-.navbar a:hover, .navbar a.active {
+.navbar a:hover,
+.navbar a.active {
     background: #00eaff;
     color: #080817;
     box-shadow: 0 0 15px #00eaff;
@@ -239,8 +220,6 @@ footer {
 
 @media (max-width: 600px) {
     .topbar { padding: 9px; }
-    .home-button { padding: 9px 13px; font-size: 12px; }
-    .discord-button { font-size: 9px; padding: 9px; }
     .snow-button { width: 36px; height: 36px; }
 
     .navbar { gap: 8px; }
@@ -257,16 +236,7 @@ footer {
 
 <!-- BOVENSTE BALK -->
 <div class="topbar">
-    <a href="index.html" class="home-button">HOME</a>
-
     <div class="controls">
-        <a class="discord-button"
-           href="https://discord.gg/UYBxwYhr4"
-           target="_blank"
-           rel="noopener noreferrer">
-            BEKIJK DISCORD
-        </a>
-
         <button class="snow-button" id="snow-toggle"
                 type="button" aria-label="Sneeuw uitzetten"
                 aria-pressed="true" title="Sneeuw aan/uit">
@@ -279,13 +249,13 @@ footer {
 
 <!-- MENU -->
 <nav class="navbar">
+    <a href="index.html" class="active">HOME</a>
     <a href="RM SMP.html">RM SMP</a>
 </nav>
 
 <!-- HEADER -->
 <header>
     <img src="Logo%20RM.png" class="avatar" alt="Robmaster Logo">
-
     <div class="logo-title">ROBMASTER.NL</div>
 </header>
 
@@ -429,6 +399,7 @@ animateSnow();
 
 </body>
 </html>
+
 
 
 
