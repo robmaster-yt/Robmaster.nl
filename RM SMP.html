@@ -16,7 +16,8 @@ body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: #0b0b1c;
+    background: linear-gradient(135deg, #080b20, #10183b, #080b20);
+    background-attachment: fixed;
     color: white;
     text-align: center;
 }
@@ -27,10 +28,11 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 65px;
+    min-height: 75px;
     padding: 12px;
-    background: #080b20;
+    background: rgba(5, 8, 25, 0.95);
     border-bottom: 2px solid #00dfff;
+    box-shadow: 0 0 15px #00aaff;
 }
 
 .menu {
@@ -65,7 +67,7 @@ header {
     background: #087cff;
     color: white;
     text-decoration: none;
-    padding: 9px 13px;
+    padding: 10px 14px;
     border-radius: 7px;
     font-size: 11px;
     font-weight: bold;
@@ -80,7 +82,7 @@ header {
 
 /* LOGO */
 .logo {
-    margin: 25px auto 15px;
+    margin: 30px auto 20px;
     padding: 10px;
 }
 
@@ -88,20 +90,25 @@ header {
     width: 90%;
     max-width: 750px;
     height: auto;
+    filter: drop-shadow(0 0 12px #00bfff);
 }
 
 /* SEIZOEN */
 .seizoen {
     max-width: 750px;
-    margin: 20px auto 60px;
-    padding: 25px 20px;
+    margin: 35px auto 60px;
+    padding: 30px 20px;
+    border: 2px solid #00aaff;
+    border-radius: 15px;
+    background: rgba(0, 100, 255, 0.10);
+    box-shadow: 0 0 18px #008cff;
 }
 
 .seizoen h1 {
     font-size: 36px;
-    font-weight: bold;
     color: white;
     margin-bottom: 15px;
+    text-shadow: 0 0 12px #00aaff;
 }
 
 .seizoen h2 {
@@ -117,13 +124,14 @@ header {
     margin: 15px 0;
 }
 
+/* WINNAAR */
 .winnaar {
     margin-top: 30px;
     font-size: 20px;
 }
 
 .winnaar-label {
-    color: #999999;
+    color: #cccccc;
 }
 
 .winnaar-naam {
@@ -140,25 +148,38 @@ header {
     padding: 45px 20px;
     border: 2px solid #00aaff;
     border-radius: 15px;
-    background: rgba(0, 100, 255, 0.08);
-    box-shadow: 0 0 15px #008cff;
+    background: rgba(0, 100, 255, 0.10);
+    box-shadow: 0 0 20px #008cff;
 }
 
 .winnaars-box h1 {
     color: white;
-    font-size: 38px;
+    font-size: 42px;
     margin: 0;
+    text-shadow: 0 0 15px #00aaff;
+}
+
+/* SNEEUW */
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
 }
 
 /* MOBIEL */
 @media (max-width: 600px) {
     header {
         padding: 12px 5px;
+        min-height: 90px;
     }
 
     .menu {
-        gap: 5px;
-        margin-right: 110px;
+        gap: 4px;
+        margin-right: 115px;
     }
 
     .menu a {
@@ -167,17 +188,34 @@ header {
     }
 
     .discord-button {
-        right: 8px;
+        right: 7px;
         font-size: 9px;
         padding: 8px;
+    }
+
+    .logo img {
+        width: 95%;
+    }
+
+    .seizoen {
+        margin: 25px 15px 50px;
+        padding: 25px 15px;
     }
 
     .seizoen h1 {
         font-size: 30px;
     }
 
+    .seizoen h2 {
+        font-size: 20px;
+    }
+
     .winnaars-box {
         margin: 25px 15px;
+    }
+
+    .winnaars-box h1 {
+        font-size: 32px;
     }
 }
 </style>
@@ -210,9 +248,10 @@ header {
     </a>
 </header>
 
-<!-- RM SMP LOGO -->
+<!-- LOGO -->
 <div class="logo">
-    <img src="RM%20SMP.png" alt="RM SMP Hardcore logo">
+    <img src="RM%20SMP.png"
+         alt="RM SMP Hardcore logo">
 </div>
 
 <!-- OVERZICHT -->
@@ -256,37 +295,50 @@ const winnaars =
 
 /* MENU WISSELEN */
 
-winnaarsKnop.addEventListener("click", function() {
+function toonOverzicht() {
+    overzicht.style.display = "block";
+    winnaars.style.display = "none";
+
+    overzichtKnop.classList.add("active");
+    winnaarsKnop.classList.remove("active");
+}
+
+function toonWinnaars() {
     overzicht.style.display = "none";
     winnaars.style.display = "block";
 
     winnaarsKnop.classList.add("active");
     overzichtKnop.classList.remove("active");
+}
+
+overzichtKnop.addEventListener("click", function(e) {
+    e.preventDefault();
+    toonOverzicht();
+    history.replaceState(null, "", "#overzicht");
 });
 
-overzichtKnop.addEventListener("click", function() {
-    winnaars.style.display = "none";
-    overzicht.style.display = "block";
-
-    overzichtKnop.classList.add("active");
-    winnaarsKnop.classList.remove("active");
+winnaarsKnop.addEventListener("click", function(e) {
+    e.preventDefault();
+    toonWinnaars();
+    history.replaceState(null, "", "#winnaars");
 });
+
+/* JUISTE PAGINA TONEN BIJ LADEN */
+
+if (window.location.hash === "#winnaars") {
+    toonWinnaars();
+} else {
+    toonOverzicht();
+}
 
 /* SNEEUW EFFECT */
 
 const canvas = document.getElementById("snow-canvas");
 const ctx = canvas.getContext("2d");
 
-let width, height;
+let width;
+let height;
 let snowflakes = [];
-
-canvas.style.position = "fixed";
-canvas.style.top = "0";
-canvas.style.left = "0";
-canvas.style.width = "100%";
-canvas.style.height = "100%";
-canvas.style.pointerEvents = "none";
-canvas.style.zIndex = "9999";
 
 function resizeCanvas() {
     width = canvas.width = window.innerWidth;
@@ -296,16 +348,20 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-for (let i = 0; i < 45; i++) {
+/* SNEEUWVLOKKEN MAKEN */
+
+for (let i = 0; i < 80; i++) {
     snowflakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
         size: Math.random() * 2.5 + 1,
-        speed: Math.random() * 0.5 + 0.3,
-        drift: Math.random() * 0.5 - 0.25,
-        opacity: Math.random() * 0.5 + 0.3
+        speed: Math.random() * 1 + 0.4,
+        drift: Math.random() * 0.8 - 0.4,
+        opacity: Math.random() * 0.5 + 0.4
     });
 }
+
+/* SNEEUW LATEN VALLEN */
 
 function animateSnow() {
     ctx.clearRect(0, 0, width, height);
@@ -334,8 +390,13 @@ function animateSnow() {
             snow.x = Math.random() * width;
         }
 
-        if (snow.x > width + 5) snow.x = -5;
-        if (snow.x < -5) snow.x = width + 5;
+        if (snow.x > width + 5) {
+            snow.x = -5;
+        }
+
+        if (snow.x < -5) {
+            snow.x = width + 5;
+        }
     });
 
     requestAnimationFrame(animateSnow);
@@ -346,6 +407,7 @@ animateSnow();
 
 </body>
 </html>
+
 
 
 
