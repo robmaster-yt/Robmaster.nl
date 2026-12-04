@@ -11,22 +11,39 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    background: #080b20;
+}
+
 body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
     color: white;
     text-align: center;
+    background: transparent;
+}
 
-    /* DE ACHTERGROND VAN DE HELE PAGINA */
-    background:
+/* VASTE MINECRAFT ACHTERGROND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
         linear-gradient(
-            rgba(5, 8, 25, 0.60),
-            rgba(5, 8, 25, 0.60)
+            rgba(5, 8, 25, 0.48),
+            rgba(5, 8, 25, 0.48)
         ),
-        url("RM%20SMP%20Lobby.png") center center / cover fixed no-repeat;
+        url("./RM%20SMP%20Lobby.png");
 
-    background-color: #080b20;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 /* BOVENSTE BALK */
@@ -107,8 +124,6 @@ body {
     background: #080b20;
     border-bottom: 2px solid #00dfff;
     box-shadow: 0 0 15px #00aaff;
-    position: relative;
-    z-index: 2;
 }
 
 .menu a {
@@ -127,14 +142,9 @@ body {
     text-shadow: 0 0 10px #00dfff;
 }
 
-/* LOGO EN WELKOMSTTEKST */
-.hero {
-    position: relative;
-    padding: 30px 15px 35px;
-}
-
+/* LOGO */
 .logo {
-    margin: 0 auto 25px;
+    margin: 25px auto 15px;
     padding: 10px;
 }
 
@@ -142,36 +152,37 @@ body {
     width: 90%;
     max-width: 750px;
     height: auto;
-    filter: drop-shadow(0 0 15px #00bfff);
+    filter: drop-shadow(0 0 12px #00bfff);
 }
 
 /* WELKOMSTTEKST */
 .hero-description {
     max-width: 650px;
-    margin: 0 auto;
+    margin: 20px auto 30px;
+    padding: 0 15px;
     font-size: 18px;
     line-height: 1.7;
-    color: #e0e5f5;
+    color: white;
     text-shadow: 0 2px 8px #000;
 }
 
-/* SEIZOEN EN WINNAARS */
+/* INHOUD */
 .content-area {
     background: transparent;
-    padding: 35px 15px 50px;
+    padding: 0 15px 50px;
     min-height: 350px;
 }
 
-/* SEIZOEN VAK */
+/* SEIZOEN */
 .seizoen {
     max-width: 750px;
-    margin: 0 auto 60px;
+    margin: 25px auto 60px;
     padding: 30px 20px;
 
     border: 2px solid #00aaff;
     border-radius: 15px;
 
-    background: rgba(5, 8, 25, 0.82);
+    background: rgba(5, 8, 25, 0.72);
 
     box-shadow:
         0 0 18px #008cff,
@@ -219,13 +230,13 @@ body {
 .winnaars-box {
     display: none;
     max-width: 700px;
-    margin: 0 auto 60px;
+    margin: 25px auto 60px;
     padding: 45px 20px;
 
     border: 2px solid #00aaff;
     border-radius: 15px;
 
-    background: rgba(5, 8, 25, 0.82);
+    background: rgba(5, 8, 25, 0.72);
 
     box-shadow: 0 0 20px #008cff;
 
@@ -251,11 +262,6 @@ body {
 
 /* MOBIEL */
 @media (max-width: 600px) {
-
-    body {
-        background-attachment: scroll;
-        background-position: center center;
-    }
 
     .topbar {
         padding: 9px;
@@ -285,25 +291,16 @@ body {
         padding: 8px;
     }
 
-    .hero {
-        padding: 25px 10px 30px;
-    }
-
     .logo img {
         width: 100%;
     }
 
     .hero-description {
         font-size: 15px;
-        padding: 0 10px;
-    }
-
-    .content-area {
-        padding: 30px 15px 40px;
     }
 
     .seizoen {
-        margin-bottom: 45px;
+        margin: 25px 0 45px;
         padding: 25px 15px;
     }
 
@@ -316,7 +313,7 @@ body {
     }
 
     .winnaars-box {
-        margin-bottom: 40px;
+        margin: 25px 0 40px;
     }
 
     .winnaars-box h1 {
@@ -374,24 +371,21 @@ body {
 
 </nav>
 
-<!-- LOGO EN WELKOMSTTEKST -->
-<div class="hero">
+<!-- LOGO -->
+<div class="logo">
 
-    <div class="logo">
-
-        <img src="RM%20SMP.png"
-             alt="RM SMP Hardcore logo">
-
-    </div>
-
-    <p class="hero-description">
-        Welkom bij de RM SMP! Bekijk hier de seizoenen
-        en ontdek wie de winnaars zijn.
-    </p>
+    <img src="./RM%20SMP.png"
+         alt="RM SMP Hardcore logo">
 
 </div>
 
-<!-- SEIZOEN EN WINNAARS -->
+<!-- WELKOMSTTEKST -->
+<p class="hero-description">
+    Welkom bij de RM SMP! Bekijk hier de seizoenen
+    en ontdek wie de winnaars zijn.
+</p>
+
+<!-- INHOUD -->
 <div class="content-area">
 
     <!-- OVERZICHT -->
@@ -488,7 +482,6 @@ if (window.location.hash === "#winnaars") {
 } else {
     toonOverzicht();
 }
-
 
 /* SNEEUW AAN/UIT */
 
@@ -604,6 +597,7 @@ animateSnow();
 
 </body>
 </html>
+
 
 
 
