@@ -7,7 +7,9 @@
 <title>Robmaster.nl</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -19,24 +21,14 @@ body {
 
 /* BOVENSTE BALK */
 .topbar {
+    position: relative;
     min-height: 58px;
     padding: 10px 15px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     background: #080817;
-    position: relative;
     z-index: 100;
-}
-
-.home-button {
-    color: white;
-    background: #087cff;
-    text-decoration: none;
-    padding: 10px 18px;
-    border-radius: 7px;
-    font-weight: bold;
-    box-shadow: 0 0 12px #087cff;
 }
 
 .controls {
@@ -45,7 +37,9 @@ body {
     gap: 9px;
 }
 
-.discord-button, .snow-button, .hamburger {
+.discord-button,
+.snow-button,
+.hamburger {
     border: 0;
     background: #087cff;
     color: white;
@@ -88,7 +82,13 @@ body {
     justify-content: center;
 }
 
-/* MOBIEL NAVIGATIEMENU */
+.discord-button:hover,
+.snow-button:hover,
+.hamburger:hover {
+    background: #00bfff;
+}
+
+/* MOBIEL MENU */
 .mobile-menu {
     display: none;
     position: absolute;
@@ -124,6 +124,7 @@ body {
 .navbar {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 15px;
     padding: 15px;
     background: #080817;
@@ -141,7 +142,8 @@ body {
     transition: 0.2s;
 }
 
-.navbar a:hover, .navbar a.active {
+.navbar a:hover,
+.navbar a.active {
     background: #00eaff;
     color: #080817;
     box-shadow: 0 0 15px #00eaff;
@@ -201,8 +203,9 @@ h1 {
     border: 2px solid #009dff;
     border-radius: 15px;
     background: rgba(0, 100, 255, 0.08);
-    box-shadow: 0 0 12px #008cff,
-                inset 0 0 12px rgba(0, 140, 255, 0.15);
+    box-shadow:
+        0 0 12px #008cff,
+        inset 0 0 12px rgba(0, 140, 255, 0.15);
 }
 
 /* SOCIALS */
@@ -253,9 +256,17 @@ h1 {
     margin-top: 4px;
 }
 
-.twitch { background: linear-gradient(135deg,#a855ff,#6418d8); }
-.discord { background: linear-gradient(135deg,#5865f2,#303bb5); }
-.youtube { background: linear-gradient(135deg,#ff263b,#c90024); }
+.twitch {
+    background: linear-gradient(135deg,#a855ff,#6418d8);
+}
+
+.discord {
+    background: linear-gradient(135deg,#5865f2,#303bb5);
+}
+
+.youtube {
+    background: linear-gradient(135deg,#ff263b,#c90024);
+}
 
 footer {
     background: #080817;
@@ -276,9 +287,11 @@ footer {
 
 /* MOBIEL */
 @media (max-width: 600px) {
-    .topbar { padding: 9px; }
 
-    .topbar > .home-button,
+    .topbar {
+        padding: 9px;
+    }
+
     .navbar {
         display: none;
     }
@@ -297,8 +310,13 @@ footer {
         height: 36px;
     }
 
-    h1 { font-size: 30px; }
-    .logo-title { font-size: 24px; }
+    h1 {
+        font-size: 30px;
+    }
+
+    .logo-title {
+        font-size: 24px;
+    }
 
     .social-button {
         width: 100%;
@@ -310,9 +328,8 @@ footer {
 
 <body>
 
+<!-- BOVENSTE BALK -->
 <div class="topbar">
-
-    <a href="index.html" class="home-button">HOME</a>
 
     <div class="controls">
 
@@ -323,22 +340,30 @@ footer {
             BEKIJK DISCORD
         </a>
 
-        <button class="snow-button" id="snow-toggle"
-                type="button" aria-label="Sneeuw uitzetten"
-                aria-pressed="true" title="Sneeuw aan/uit">
+        <button class="snow-button"
+                id="snow-toggle"
+                type="button"
+                aria-label="Sneeuw uitzetten"
+                aria-pressed="true"
+                title="Sneeuw aan/uit">
+
             <svg viewBox="0 0 24 24">
                 <path d="M12 2v20M4 7l16 10M4 17L20 7M8 3l4 3 4-3M8 21l4-3 4 3M3 11l1 6 5-1M15 8l5-1 1 6"/>
             </svg>
+
         </button>
 
-        <button class="hamburger" id="hamburger"
-                type="button" aria-label="Menu openen"
+        <button class="hamburger"
+                id="hamburger"
+                type="button"
+                aria-label="Menu openen"
                 aria-expanded="false">
             ☰
         </button>
 
     </div>
 
+    <!-- MOBIEL MENU -->
     <nav class="mobile-menu" id="mobile-menu">
         <a href="index.html">HOME</a>
         <a href="RM%20SMP.html">RM SMP</a>
@@ -346,15 +371,26 @@ footer {
 
 </div>
 
+<!-- DESKTOP MENU -->
 <nav class="navbar">
+    <a href="index.html" class="active">HOME</a>
     <a href="RM%20SMP.html">RM SMP</a>
 </nav>
 
+<!-- HEADER -->
 <header>
-    <img src="Logo%20RM.png" class="avatar" alt="Robmaster Logo">
-    <div class="logo-title">ROBMASTER.NL</div>
+
+    <img src="Logo%20RM.png"
+         class="avatar"
+         alt="Robmaster Logo">
+
+    <div class="logo-title">
+        ROBMASTER.NL
+    </div>
+
 </header>
 
+<!-- HOME -->
 <main>
 
     <h1>Welkom bij Robmaster.nl!</h1>
@@ -373,45 +409,62 @@ footer {
         Misschien zie ik je wel een keer langskomen in Minecraft! 😎
     </div>
 
+    <!-- SOCIAL MEDIA -->
     <div class="socials">
 
+        <!-- TWITCH -->
         <a class="social-button twitch"
            href="https://www.twitch.tv/robmastergaming"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
             <svg viewBox="0 0 24 24">
                 <path d="M4 2H22V16L17 21H12L9 24H5V21H2V6L4 2ZM6 5L5 8V18H9V21L12 18H17L20 15V5H6ZM10 8H12V14H10V8ZM15 8H17V14H15V8Z"/>
             </svg>
+
             <span class="info">
                 Twitch
                 <small>robmastergaming</small>
             </span>
+
         </a>
 
+        <!-- DISCORD -->
         <a class="social-button discord"
            href="https://discord.gg/UYBxwYhr4"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
             <svg viewBox="0 0 24 24">
                 <path d="M19.5 5.2A18 18 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a18 18 0 0 0-4.3 1.2C1.8 9.2 1 13 1.4 17a18 18 0 0 0 5.5 2.8l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 10.6 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a18 18 0 0 0 5.5-2.8c.5-4.7-.8-8.5-3.1-11.8ZM8.5 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
             </svg>
+
             <span class="info">
                 Discord
                 <small>Join mijn server!</small>
             </span>
+
         </a>
 
+        <!-- YOUTUBE -->
         <a class="social-button youtube"
            href="https://www.youtube.com/@Robmaster_YT"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
             <svg viewBox="0 0 24 24">
                 <path d="M23.5 6.2A3 3 0 0 0 21.4 4C19.5 3.5 12 3.5 12 3.5S4.5 3.5 2.6 4A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8A3 3 0 0 0 2.6 20c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.2A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.5 16V8l7 4-7 4Z"/>
             </svg>
+
             <span class="info">
                 YouTube
                 <small>@Robmaster_YT</small>
             </span>
+
         </a>
 
     </div>
+
 </main>
 
 <footer></footer>
@@ -419,27 +472,40 @@ footer {
 <canvas id="snow-canvas"></canvas>
 
 <script>
+
 /* HAMBURGERMENU */
 const hamburger = document.getElementById("hamburger");
 const mobileMenu = document.getElementById("mobile-menu");
 
 hamburger.addEventListener("click", function() {
+
     const open = mobileMenu.classList.toggle("open");
+
     hamburger.setAttribute("aria-expanded", String(open));
-    hamburger.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+
+    hamburger.setAttribute(
+        "aria-label",
+        open ? "Menu sluiten" : "Menu openen"
+    );
+
     hamburger.textContent = open ? "✕" : "☰";
 });
 
+/* MENU SLUITEN ALS JE ERBUITEN KLIKT */
 document.addEventListener("click", function(event) {
-    if (!hamburger.contains(event.target) &&
-        !mobileMenu.contains(event.target)) {
+
+    if (
+        !hamburger.contains(event.target) &&
+        !mobileMenu.contains(event.target)
+    ) {
         mobileMenu.classList.remove("open");
         hamburger.textContent = "☰";
         hamburger.setAttribute("aria-expanded", "false");
     }
+
 });
 
-/* SNEEUW */
+/* SNEEUW AAN/UIT */
 const canvas = document.getElementById("snow-canvas");
 const ctx = canvas.getContext("2d");
 const toggle = document.getElementById("snow-toggle");
@@ -457,6 +523,7 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 for (let i = 0; i < 45; i++) {
+
     snowflakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -465,25 +532,41 @@ for (let i = 0; i < 45; i++) {
         drift: Math.random() * 0.5 - 0.25,
         opacity: Math.random() * 0.5 + 0.3
     });
+
 }
 
 toggle.addEventListener("click", function() {
-    snowEnabled = !snowEnabled;
-    toggle.setAttribute("aria-pressed", String(snowEnabled));
-    toggle.setAttribute("aria-label",
-        snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten");
-    toggle.title = snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten";
 
-    if (!snowEnabled) ctx.clearRect(0, 0, width, height);
+    snowEnabled = !snowEnabled;
+
+    toggle.setAttribute("aria-pressed", String(snowEnabled));
+
+    toggle.setAttribute(
+        "aria-label",
+        snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten"
+    );
+
+    toggle.title = snowEnabled
+        ? "Sneeuw uitzetten"
+        : "Sneeuw aanzetten";
+
+    if (!snowEnabled) {
+        ctx.clearRect(0, 0, width, height);
+    }
+
 });
 
 function animateSnow() {
+
     if (snowEnabled) {
+
         ctx.clearRect(0, 0, width, height);
 
         snowflakes.forEach(snow => {
+
             ctx.beginPath();
             ctx.arc(snow.x, snow.y, snow.size, 0, Math.PI * 2);
+
             ctx.fillStyle = `rgba(255,255,255,${snow.opacity})`;
             ctx.fill();
 
@@ -497,17 +580,21 @@ function animateSnow() {
 
             if (snow.x > width + 5) snow.x = -5;
             if (snow.x < -5) snow.x = width + 5;
+
         });
+
     }
 
     requestAnimationFrame(animateSnow);
 }
 
 animateSnow();
+
 </script>
 
 </body>
 </html>
+
 
 
 
