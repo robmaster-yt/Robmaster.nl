@@ -15,9 +15,18 @@ body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: #080b20;
     color: white;
     text-align: center;
+
+    /* DE ACHTERGROND VAN DE HELE PAGINA */
+    background:
+        linear-gradient(
+            rgba(5, 8, 25, 0.60),
+            rgba(5, 8, 25, 0.60)
+        ),
+        url("RM%20SMP%20Lobby.png") center center / cover fixed no-repeat;
+
+    background-color: #080b20;
 }
 
 /* BOVENSTE BALK */
@@ -47,7 +56,8 @@ body {
     gap: 9px;
 }
 
-.discord-button, .snow-button {
+.discord-button,
+.snow-button {
     background: #087cff;
     color: white;
     border: none;
@@ -117,34 +127,12 @@ body {
     text-shadow: 0 0 10px #00dfff;
 }
 
-/* GROTE ACHTERGROND */
+/* LOGO EN WELKOMSTTEKST */
 .hero {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 760px;
-    padding: 30px 15px 65px;
+    padding: 30px 15px 35px;
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background-image:
-        linear-gradient(
-            rgba(5, 8, 25, 0.60),
-            rgba(5, 8, 25, 0.78)
-        ),
-        url("RM%20SMP%20Lobby.png");
-
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
-
-/* LOGO */
 .logo {
     margin: 0 auto 25px;
     padding: 10px;
@@ -157,30 +145,37 @@ body {
     filter: drop-shadow(0 0 15px #00bfff);
 }
 
-/* KLEINE BESCHRIJVING */
+/* WELKOMSTTEKST */
 .hero-description {
     max-width: 650px;
-    margin: 0 auto 25px;
+    margin: 0 auto;
     font-size: 18px;
     line-height: 1.7;
     color: #e0e5f5;
     text-shadow: 0 2px 8px #000;
 }
 
-/* SEIZOEN OUTLINE */
+/* SEIZOEN EN WINNAARS */
+.content-area {
+    background: transparent;
+    padding: 35px 15px 50px;
+    min-height: 350px;
+}
+
+/* SEIZOEN VAK */
 .seizoen {
     max-width: 750px;
-    margin: 25px auto 60px;
+    margin: 0 auto 60px;
     padding: 30px 20px;
 
     border: 2px solid #00aaff;
     border-radius: 15px;
 
-    background: rgba(5, 10, 30, 0.78);
+    background: rgba(5, 8, 25, 0.82);
 
     box-shadow:
-        0 0 20px #008cff,
-        inset 0 0 15px rgba(0, 140, 255, 0.15);
+        0 0 18px #008cff,
+        inset 0 0 12px rgba(0, 140, 255, 0.15);
 
     backdrop-filter: blur(5px);
 }
@@ -224,15 +219,16 @@ body {
 .winnaars-box {
     display: none;
     max-width: 700px;
-    margin: 35px auto 60px;
+    margin: 0 auto 60px;
     padding: 45px 20px;
 
     border: 2px solid #00aaff;
     border-radius: 15px;
 
-    background: rgba(5, 10, 30, 0.82);
+    background: rgba(5, 8, 25, 0.82);
 
     box-shadow: 0 0 20px #008cff;
+
     backdrop-filter: blur(5px);
 }
 
@@ -255,6 +251,12 @@ body {
 
 /* MOBIEL */
 @media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+        background-position: center center;
+    }
+
     .topbar {
         padding: 9px;
     }
@@ -284,12 +286,7 @@ body {
     }
 
     .hero {
-        min-height: 700px;
-        padding: 25px 10px 45px;
-    }
-
-    .hero::before {
-        background-position: center center;
+        padding: 25px 10px 30px;
     }
 
     .logo img {
@@ -301,8 +298,12 @@ body {
         padding: 0 10px;
     }
 
+    .content-area {
+        padding: 30px 15px 40px;
+    }
+
     .seizoen {
-        margin: 25px 5px 50px;
+        margin-bottom: 45px;
         padding: 25px 15px;
     }
 
@@ -315,7 +316,7 @@ body {
     }
 
     .winnaars-box {
-        margin: 25px 5px;
+        margin-bottom: 40px;
     }
 
     .winnaars-box h1 {
@@ -353,6 +354,7 @@ body {
             </svg>
 
         </button>
+
     </div>
 </div>
 
@@ -372,20 +374,25 @@ body {
 
 </nav>
 
-<!-- GROTE ACHTERGROND -->
+<!-- LOGO EN WELKOMSTTEKST -->
 <div class="hero">
 
-    <!-- LOGO -->
     <div class="logo">
+
         <img src="RM%20SMP.png"
              alt="RM SMP Hardcore logo">
+
     </div>
 
-    <!-- BESCHRIJVING -->
     <p class="hero-description">
-        Welkom bij de RM SMP!
-        Bekijk hier de seizoenen en ontdek wie de winnaars zijn!
+        Welkom bij de RM SMP! Bekijk hier de seizoenen
+        en ontdek wie de winnaars zijn.
     </p>
+
+</div>
+
+<!-- SEIZOEN EN WINNAARS -->
+<div class="content-area">
 
     <!-- OVERZICHT -->
     <section class="seizoen" id="overzicht">
@@ -399,11 +406,15 @@ body {
         </p>
 
         <div class="winnaar">
-            <span class="winnaar-label">Winnaar</span>
+
+            <span class="winnaar-label">
+                Winnaar
+            </span>
 
             <span class="winnaar-naam">
                 MRJumpscare
             </span>
+
         </div>
 
     </section>
@@ -543,7 +554,6 @@ toggle.addEventListener("click", function() {
         : "Sneeuw aanzetten";
 
     if (!snowEnabled) {
-
         ctx.clearRect(0, 0, width, height);
     }
 });
@@ -575,13 +585,11 @@ function animateSnow() {
             snow.x += snow.drift;
 
             if (snow.y > height + 5) {
-
                 snow.y = -5;
                 snow.x = Math.random() * width;
             }
 
             if (snow.x > width + 5) snow.x = -5;
-
             if (snow.x < -5) snow.x = width + 5;
 
         });
@@ -596,6 +604,7 @@ animateSnow();
 
 </body>
 </html>
+
 
 
 
