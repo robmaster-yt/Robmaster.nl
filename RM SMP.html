@@ -7,13 +7,20 @@
 <title>RM SMP | Robmaster</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #080b20, #10183b, #080b20);
+    background: linear-gradient(
+        135deg,
+        #080b20,
+        #10183b,
+        #080b20
+    );
     background-attachment: fixed;
     color: white;
     text-align: center;
@@ -28,6 +35,7 @@ body {
     justify-content: space-between;
     align-items: center;
     background: #080b20;
+    z-index: 100;
 }
 
 .home-button {
@@ -46,7 +54,9 @@ body {
     gap: 9px;
 }
 
-.discord-button, .snow-button {
+.discord-button,
+.snow-button,
+.hamburger {
     background: #087cff;
     color: white;
     border: none;
@@ -80,12 +90,55 @@ body {
     stroke-linejoin: round;
 }
 
-.home-button:hover, .discord-button:hover,
-.snow-button:hover {
+.hamburger {
+    display: none;
+    width: 42px;
+    height: 39px;
+    font-size: 25px;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-button:hover,
+.discord-button:hover,
+.snow-button:hover,
+.hamburger:hover {
     background: #00bfff;
 }
 
-/* MENU */
+/* MOBIEL MENU */
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    width: 190px;
+    background: #10152b;
+    border: 1px solid #087cff;
+    border-radius: 12px;
+    box-shadow: 0 0 18px #087cff88;
+    overflow: hidden;
+    z-index: 200;
+}
+
+.mobile-menu.open {
+    display: block;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 17px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: left;
+}
+
+.mobile-menu a:hover {
+    background: #087cff;
+}
+
+/* MENU OVERZICHT / WINNAARS */
 .menu {
     display: flex;
     justify-content: center;
@@ -106,7 +159,8 @@ body {
     transition: 0.3s;
 }
 
-.menu a:hover, .menu a.active {
+.menu a:hover,
+.menu a.active {
     color: #00eaff;
     border-bottom: 2px solid #00eaff;
     text-shadow: 0 0 10px #00dfff;
@@ -125,7 +179,24 @@ body {
     filter: drop-shadow(0 0 12px #00bfff);
 }
 
-/* SEIZOEN OUTLINE */
+/* WELKOMSTTEKST */
+.hero-description {
+    max-width: 650px;
+    margin: 20px auto 30px;
+    padding: 0 15px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: white;
+    text-shadow: 0 2px 8px #000;
+}
+
+/* INHOUD */
+.content-area {
+    padding: 0 15px 50px;
+    min-height: 350px;
+}
+
+/* SEIZOEN */
 .seizoen {
     max-width: 750px;
     margin: 25px auto 60px;
@@ -133,8 +204,9 @@ body {
     border: 2px solid #00aaff;
     border-radius: 15px;
     background: rgba(0, 100, 255, 0.10);
-    box-shadow: 0 0 18px #008cff,
-                inset 0 0 12px rgba(0, 140, 255, 0.15);
+    box-shadow:
+        0 0 18px #008cff,
+        inset 0 0 12px rgba(0, 140, 255, 0.15);
 }
 
 .seizoen h1 {
@@ -162,7 +234,9 @@ body {
     font-size: 20px;
 }
 
-.winnaar-label { color: #cccccc; }
+.winnaar-label {
+    color: #cccccc;
+}
 
 .winnaar-naam {
     color: #ffd700;
@@ -174,7 +248,7 @@ body {
 .winnaars-box {
     display: none;
     max-width: 700px;
-    margin: 35px auto 60px;
+    margin: 25px auto 60px;
     padding: 45px 20px;
     border: 2px solid #00aaff;
     border-radius: 15px;
@@ -201,35 +275,79 @@ body {
 
 /* MOBIEL */
 @media (max-width: 600px) {
-    .topbar { padding: 9px; }
-    .home-button { padding: 9px 13px; font-size: 12px; }
-    .discord-button { font-size: 9px; padding: 9px; }
-    .snow-button { width: 36px; height: 36px; }
 
-    .menu { gap: 15px; }
-    .menu a { font-size: 12px; padding: 8px; }
+    .topbar {
+        padding: 9px;
+    }
+
+    .topbar > .home-button {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .discord-button {
+        font-size: 9px;
+        padding: 9px;
+    }
+
+    .snow-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    .menu a {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .logo img {
+        width: 100%;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
 
     .seizoen {
-        margin: 25px 15px 50px;
+        margin: 25px 0 45px;
         padding: 25px 15px;
     }
 
-    .seizoen h1 { font-size: 30px; }
-    .seizoen h2 { font-size: 20px; }
+    .seizoen h1 {
+        font-size: 30px;
+    }
 
-    .winnaars-box { margin: 25px 15px; }
-    .winnaars-box h1 { font-size: 32px; }
+    .seizoen h2 {
+        font-size: 20px;
+    }
+
+    .winnaars-box {
+        margin: 25px 0 40px;
+    }
+
+    .winnaars-box h1 {
+        font-size: 32px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HOME LINKS BOVEN -->
+<!-- BOVENSTE BALK -->
 <div class="topbar">
+
     <a href="index.html" class="home-button">HOME</a>
 
     <div class="controls">
+
         <a class="discord-button"
            href="https://discord.gg/ZkfhMyB4R"
            target="_blank"
@@ -237,60 +355,141 @@ body {
             BEKIJK DISCORD
         </a>
 
-        <button class="snow-button" id="snow-toggle"
-                type="button" aria-label="Sneeuw uitzetten"
-                aria-pressed="true" title="Sneeuw aan/uit">
+        <button class="snow-button"
+                id="snow-toggle"
+                type="button"
+                aria-label="Sneeuw uitzetten"
+                aria-pressed="true"
+                title="Sneeuw aan/uit">
+
             <svg viewBox="0 0 24 24">
                 <path d="M12 2v20M4 7l16 10M4 17L20 7M8 3l4 3 4-3M8 21l4-3 4 3M3 11l1 6 5-1M15 8l5-1 1 6"/>
             </svg>
+
         </button>
+
+        <button class="hamburger"
+                id="hamburger"
+                type="button"
+                aria-label="Menu openen"
+                aria-expanded="false">
+            ☰
+        </button>
+
     </div>
+
+    <nav class="mobile-menu" id="mobile-menu">
+        <a href="index.html">HOME</a>
+        <a href="RM%20SMP.html">RM SMP</a>
+    </nav>
+
 </div>
 
-<!-- MENU -->
+<!-- OVERZICHT MENU -->
 <nav class="menu">
-    <a href="#overzicht" id="overzicht-knop" class="active">
+
+    <a href="#overzicht"
+       id="overzicht-knop"
+       class="active">
         OVERZICHT
     </a>
 
-    <a href="#winnaars" id="winnaars-knop">
+    <a href="#winnaars"
+       id="winnaars-knop">
         WINNAARS
     </a>
+
 </nav>
 
 <!-- LOGO -->
 <div class="logo">
-    <img src="RM%20SMP.png" alt="RM SMP Hardcore logo">
+    <img src="RM%20SMP.png"
+         alt="RM SMP Hardcore logo">
 </div>
 
-<!-- OVERZICHT -->
-<section class="seizoen" id="overzicht">
-    <h1>Seizoen 1</h1>
-    <h2>RM SMP - Juni</h2>
+<!-- WELKOMSTTEKST -->
+<p class="hero-description">
+    Welkom bij de RM SMP! Bekijk hier de seizoenen
+    en ontdek wie de winnaars zijn.
+</p>
 
-    <p class="datum">12 tot 26 juni</p>
+<!-- INHOUD -->
+<div class="content-area">
 
-    <div class="winnaar">
-        <span class="winnaar-label">Winnaar</span>
-        <span class="winnaar-naam">MRJumpscare</span>
-    </div>
-</section>
+    <!-- SEIZOEN 1 -->
+    <section class="seizoen" id="overzicht">
 
-<!-- WINNAARS -->
-<section class="winnaars-box" id="winnaars">
-    <h1>MRJumpscare</h1>
-</section>
+        <h1>Seizoen 1</h1>
+
+        <h2>RM SMP - Juni.</h2>
+
+        <p class="datum">
+            12 tot 26 juni
+        </p>
+
+        <div class="winnaar">
+            <span class="winnaar-label">Winnaar</span>
+            <span class="winnaar-naam">MRJumpscare</span>
+        </div>
+
+    </section>
+
+    <!-- WINNAARS -->
+    <section class="winnaars-box" id="winnaars">
+        <h1>MRJumpscare</h1>
+    </section>
+
+</div>
 
 <canvas id="snow-canvas"></canvas>
 
 <script>
+
+/* HAMBURGERMENU */
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobile-menu");
+
+hamburger.addEventListener("click", function() {
+
+    const open = mobileMenu.classList.toggle("open");
+
+    hamburger.setAttribute("aria-expanded", String(open));
+
+    hamburger.setAttribute(
+        "aria-label",
+        open ? "Menu sluiten" : "Menu openen"
+    );
+
+    hamburger.textContent = open ? "✕" : "☰";
+});
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !hamburger.contains(event.target) &&
+        !mobileMenu.contains(event.target)
+    ) {
+        mobileMenu.classList.remove("open");
+        hamburger.textContent = "☰";
+        hamburger.setAttribute("aria-expanded", "false");
+    }
+});
+
 /* OVERZICHT EN WINNAARS */
-const overzichtKnop = document.getElementById("overzicht-knop");
-const winnaarsKnop = document.getElementById("winnaars-knop");
-const overzicht = document.getElementById("overzicht");
-const winnaars = document.getElementById("winnaars");
+const overzichtKnop =
+    document.getElementById("overzicht-knop");
+
+const winnaarsKnop =
+    document.getElementById("winnaars-knop");
+
+const overzicht =
+    document.getElementById("overzicht");
+
+const winnaars =
+    document.getElementById("winnaars");
 
 function toonOverzicht() {
+
     overzicht.style.display = "block";
     winnaars.style.display = "none";
 
@@ -299,6 +498,7 @@ function toonOverzicht() {
 }
 
 function toonWinnaars() {
+
     overzicht.style.display = "none";
     winnaars.style.display = "block";
 
@@ -307,14 +507,20 @@ function toonWinnaars() {
 }
 
 overzichtKnop.addEventListener("click", function(e) {
+
     e.preventDefault();
+
     toonOverzicht();
+
     history.replaceState(null, "", "#overzicht");
 });
 
 winnaarsKnop.addEventListener("click", function(e) {
+
     e.preventDefault();
+
     toonWinnaars();
+
     history.replaceState(null, "", "#winnaars");
 });
 
@@ -334,6 +540,7 @@ let snowflakes = [];
 let snowEnabled = true;
 
 function resizeCanvas() {
+
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
 }
@@ -342,6 +549,7 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 for (let i = 0; i < 80; i++) {
+
     snowflakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -353,15 +561,19 @@ for (let i = 0; i < 80; i++) {
 }
 
 toggle.addEventListener("click", function() {
+
     snowEnabled = !snowEnabled;
 
     toggle.setAttribute("aria-pressed", String(snowEnabled));
+
     toggle.setAttribute(
         "aria-label",
         snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten"
     );
 
-    toggle.title = snowEnabled ? "Sneeuw uitzetten" : "Sneeuw aanzetten";
+    toggle.title = snowEnabled
+        ? "Sneeuw uitzetten"
+        : "Sneeuw aanzetten";
 
     if (!snowEnabled) {
         ctx.clearRect(0, 0, width, height);
@@ -369,13 +581,26 @@ toggle.addEventListener("click", function() {
 });
 
 function animateSnow() {
+
     if (snowEnabled) {
+
         ctx.clearRect(0, 0, width, height);
 
         snowflakes.forEach(snow => {
+
             ctx.beginPath();
-            ctx.arc(snow.x, snow.y, snow.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255,255,255,${snow.opacity})`;
+
+            ctx.arc(
+                snow.x,
+                snow.y,
+                snow.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                `rgba(255,255,255,${snow.opacity})`;
+
             ctx.fill();
 
             snow.y += snow.speed;
@@ -388,6 +613,7 @@ function animateSnow() {
 
             if (snow.x > width + 5) snow.x = -5;
             if (snow.x < -5) snow.x = width + 5;
+
         });
     }
 
@@ -395,10 +621,12 @@ function animateSnow() {
 }
 
 animateSnow();
+
 </script>
 
 </body>
 </html>
+
 
 
 
